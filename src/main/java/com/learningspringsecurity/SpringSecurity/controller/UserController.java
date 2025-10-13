@@ -1,26 +1,31 @@
 package com.learningspringsecurity.SpringSecurity.controller;
 
+
 import com.learningspringsecurity.SpringSecurity.entity.UserInfo;
 import com.learningspringsecurity.SpringSecurity.service.UserInfoService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
+@RequestMapping("/user")
 public class UserController {
-    @Autowired
-    private UserInfoService userInfoService;
 
-    @PostMapping(path="/register")
-    public UserInfo register(@RequestBody UserInfo userInfo){
-        return userInfoService.register(userInfo);
+    private final UserInfoService service;
 
+    public UserController(UserInfoService service) {
+        this.service = service;
     }
 
-    @PostMapping(path ="/login")
-    public String login(@RequestBody UserInfo userInfo){
-        return userInfoService.verify(userInfo);
+    @GetMapping("/profile")
+    public String profile() {
+        return "USER PROFILE: Accessible by USER and ADMIN";
     }
 
+    @GetMapping("/all")
+    public List<UserInfo> getAllUsers() {
+        return service.getAllUsers(); // ADMIN can see all users
+    }
 }

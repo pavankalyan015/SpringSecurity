@@ -4,12 +4,13 @@ import com.learningspringsecurity.SpringSecurity.entity.UserInfo;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Service;
 
 import java.util.Collection;
-import java.util.Collections;
+import java.util.List;
 
 public class UserInfoDetails implements UserDetails {
+
+
     private UserInfo userInfo;
 
     public UserInfoDetails(UserInfo userInfo) {
@@ -18,8 +19,10 @@ public class UserInfoDetails implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return Collections.singleton(new SimpleGrantedAuthority("USER"));
+        return List.of(new SimpleGrantedAuthority("ROLE_" + userInfo.getRole().name()));
     }
+
+
 
     @Override
     public String getPassword() {
